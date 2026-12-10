@@ -1,0 +1,17 @@
+{
+  "invoice_number": "DEMO-009",
+  "vendor_name": "Demo Slate Mill",
+  "invoice_date": "2026-09-15",
+  "currency": "USD",
+  "subtotal": "2.00",
+  "tax": "0.00",
+  "total": "2.00",
+  "line_items": [
+    {
+      "description": "Sample paper",
+      "quantity": "0.5",
+      "unit_price": "4.00",
+      "amount": "2.00"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "invoice_number": "DEMO-001",
+  "vendor_name": "Paper Moon Test Studio",
+  "invoice_date": "2026-01-08",
+  "currency": "USD",
+  "subtotal": "25.00",
+  "tax": "2.00",
+  "total": "27.00",
+  "line_items": [
+    {
+      "description": "Sample paper",
+      "quantity": "2",
+      "unit_price": "12.50",
+      "amount": "25.00"
+    }
+  ]
+}

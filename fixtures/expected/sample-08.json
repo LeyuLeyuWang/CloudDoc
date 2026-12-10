@@ -1,0 +1,17 @@
+{
+  "invoice_number": "DEMO-008",
+  "vendor_name": "Fictional Prism Lab",
+  "invoice_date": "2026-08-07",
+  "currency": null,
+  "subtotal": "33.25",
+  "tax": null,
+  "total": null,
+  "line_items": [
+    {
+      "description": "Sample paper",
+      "quantity": "1",
+      "unit_price": "33.25",
+      "amount": "33.25"
+    }
+  ]
+}

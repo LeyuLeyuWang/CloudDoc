@@ -1,0 +1,17 @@
+{
+  "invoice_number": "DEMO-003",
+  "vendor_name": "Example Lantern Works",
+  "invoice_date": "2026-03-02",
+  "currency": "USD",
+  "subtotal": "8.00",
+  "tax": "0.64",
+  "total": "8.64",
+  "line_items": [
+    {
+      "description": "Sample paper",
+      "quantity": "1",
+      "unit_price": "8.00",
+      "amount": "8.00"
+    }
+  ]
+}

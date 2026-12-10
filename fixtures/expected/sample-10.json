@@ -1,0 +1,23 @@
+{
+  "invoice_number": "DEMO-010",
+  "vendor_name": "Synthetic Willow Print",
+  "invoice_date": "2026-10-09",
+  "currency": "USD",
+  "subtotal": "18.00",
+  "tax": "1.44",
+  "total": "19.44",
+  "line_items": [
+    {
+      "description": "Sample paper",
+      "quantity": "1",
+      "unit_price": "12.00",
+      "amount": "12.00"
+    },
+    {
+      "description": "Test binding",
+      "quantity": "2",
+      "unit_price": "3.00",
+      "amount": "6.00"
+    }
+  ]
+}

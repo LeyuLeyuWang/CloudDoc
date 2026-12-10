@@ -1,0 +1,17 @@
+{
+  "invoice_number": "DEMO-004",
+  "vendor_name": "Synthetic Cedar Press",
+  "invoice_date": null,
+  "currency": "USD",
+  "subtotal": "9.00",
+  "tax": "0.00",
+  "total": "9.00",
+  "line_items": [
+    {
+      "description": "Sample paper",
+      "quantity": "4",
+      "unit_price": "2.25",
+      "amount": "9.00"
+    }
+  ]
+}
