@@ -6,7 +6,7 @@ Use profile `clouddoc-dev`, region `us-east-2` and stack **`clouddoc-v1-dev`** f
 
 The deployment used SAM's local translator and submitted the expanded template directly to CloudFormation with the dedicated role `CloudDocDevStackExecution`. The packaged template and execution policy are in the local ignored `.aws-sam` directory. The role is scoped to the deployed API and queue mapping IDs. Review those permissions before replacing either resource.
 
-For an offline preview use `python -m scripts.cleanup --stack clouddoc-v1-dev --region us-east-2`. The deployment artifact bucket `clouddoc-dev-artifacts-5d0a17e93e2b` and execution role were created outside the stack. After confirmed stack deletion, separately check those resources for remaining artifacts and dependencies before removing them.
+For an offline preview use `python -m scripts.cleanup --stack clouddoc-v1-dev --region us-east-2`. The deployment artifact bucket and execution role were created outside the stack. Find the bucket in the packaged template under the API function's code location. After confirmed stack deletion, separately check those resources for remaining artifacts and dependencies before removing them.
 
 ## Before deployment
 
