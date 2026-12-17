@@ -10,7 +10,7 @@ dynamic = ["dependencies"]
 
 [project.optional-dependencies]
 dev = ["pytest==9.0.2", "moto[s3,dynamodb,sqs]==5.1.21", "ruff==0.15.4", "reportlab==4.4.9"]
-ui = ["streamlit==1.54.0", "requests==2.32.5"]
+ui = ["streamlit==1.54.0", "requests==2.32.5", "botocore[crt]"]
 
 [tool.setuptools.dynamic]
 dependencies = {file = ["requirements.txt"]}

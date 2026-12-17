@@ -21,6 +21,12 @@ from cloud_doc.services.jobs import Jobs
 ROOT = Path(__file__).resolve().parents[2] / "fixtures"
 
 
+def test_upload_targets_bucket_region(cloud, monkeypatch):
+    monkeypatch.setenv("AWS_DEFAULT_REGION", "us-east-2")
+    post = client("s3").generate_presigned_post(Bucket="clouddoc-test", Key="uploads/example")
+    assert post["url"] == "https://clouddoc-test.s3.us-east-2.amazonaws.com/"
+
+
 def create(**overrides):
     body = {
         "filename": "example.pdf",

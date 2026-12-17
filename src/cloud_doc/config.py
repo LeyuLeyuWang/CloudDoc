@@ -20,6 +20,8 @@ def client(service):
         service,
         config=Config(
             signature_version="s3v4" if service == "s3" else "v4",
+            # New buckets can redirect global POSTs before DNS propagation completes.
+            s3={"addressing_style": "virtual"} if service == "s3" else None,
             connect_timeout=5,
             read_timeout=45 if service == "bedrock-runtime" else 5,
             retries={"total_max_attempts": 1},

@@ -21,12 +21,14 @@ Numeric strings compare as Decimal. Dates must already be unambiguous ISO dates.
 
 | Check | Result |
 |---|---|
-| Account, region, model or inference profile, selected ARNs | NOT RUN |
-| SAM deployment, IAM allow/deny, notification delivery | NOT RUN |
-| PDF and image inference and exported results | NOT RUN |
+| Region and model | us-east-2, direct regional model `arn:aws:bedrock:us-east-2::foundation-model/amazon.nova-lite-v1:0` |
+| Deployment and access | CloudFormation UPDATE_COMPLETE using the locally expanded SAM template. Signed create and read succeeded. Unsigned GET returned HTTP 403. |
+| PDF extraction | On 2026-12-16 UTC, sample-01.pdf matched all seven header fields and the full line item. No review flags. Image and browser exports NOT RUN in AWS. |
 | Invalid document rejected before inference | NOT RUN in AWS |
 | Duplicate delivered after completion and terminal result preserved | NOT RUN in AWS |
-| CloudWatch evidence and cleanup | NOT RUN in AWS |
-| Accuracy, token usage, latency, retries and cost | No live measurements |
+| CloudWatch evidence and cleanup | Worker logged completion on attempt 1 in 2,395 ms. Development stack retained. Failed deployment stacks deleted. |
+| Single observation | 8.578 seconds including upload and polling, 2,259 ms model latency, 1,905 input and 119 output tokens. Zero worker retries. Billed cost unverified. |
+
+Run command was `python -m scripts.smoke_test --live --case pdf --count 1`. The first upload received HTTP 307 before processing. After switching to regional S3 POST URLs, a fresh job completed. The saved API response is in `measurements/sample-01.json`. DynamoDB confirmed the bound object version and matching result.
 
 After approval record the commit, UTC date, region, actual model/profile, fixture names, command line and CloudWatch observations here. Keep redacted raw GET responses in the ignored measurements directory. The smoke tool records elapsed_seconds (upload, queueing, inference and polling), metrics.latency_ms (Bedrock), input/output token counts and attempts. Report retries per job as attempts minus one for jobs claimed at least once. Annotate failures, polling timeouts and sample size. A two-minute polling limit can censor wall-clock latency. A job's stored metrics describe its successful inference only. Duplicate inference after a crash can increase billed usage. Compare billing to observed tokens before reporting costs. Ten examples support a demonstration, not a general accuracy or throughput claim.
